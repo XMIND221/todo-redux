@@ -1,25 +1,24 @@
-import logo from './logo.svg';
-import './App.css';
+import React, { useState } from 'react';
+import AddTodo from './components/AddTodo';
+import TodoList from './components/TodoList';
 
-function App() {
-  return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
-  );
-}
+const App = () => {
+    const [filter, setFilter] = useState('all');
+
+    return (
+        <div style={{ padding: '20px', maxWidth: '600px', margin: 'auto' }}>
+            <h1>Todo Redux</h1>
+            <AddTodo />
+
+            <div style={{ marginTop: '20px', marginBottom: '20px' }}>
+                <button onClick={() => setFilter('all')} style={{ marginRight: 10 }}>Tous</button>
+                <button onClick={() => setFilter('done')} style={{ marginRight: 10 }}>Effectués</button>
+                <button onClick={() => setFilter('not_done')}>Non effectués</button>
+            </div>
+
+            <TodoList filter={filter} />
+        </div>
+    );
+};
 
 export default App;
